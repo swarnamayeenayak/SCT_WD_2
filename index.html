@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SCT_WD_2 | Stopwatch</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
+
+  <div class="container">
+
+    <header>
+      <div class="brand">⏱ TIMER CRAFT</div>
+      <div class="subtitle">PRECISION TIME TRACKER</div>
+    </header>
+
+    <main>
+      <!-- Display -->
+      <div class="clock-ring">
+        <svg class="ring-svg" viewBox="0 0 300 300">
+          <circle class="ring-track" cx="150" cy="150" r="130"/>
+          <circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="130"/>
+        </svg>
+        <div class="time-display">
+          <div class="time-main" id="timeDisplay">00:00<span class="time-ms">.000</span></div>
+          <div class="time-label" id="statusLabel">READY</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button class="btn btn-secondary" id="resetBtn" title="Reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.56"/></svg>
+          <span>RESET</span>
+        </button>
+        <button class="btn btn-primary" id="startStopBtn">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span id="btnLabel">START</span>
+        </button>
+        <button class="btn btn-secondary" id="lapBtn" disabled title="Lap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>LAP</span>
+        </button>
+      </div>
+
+      <!-- Lap Table -->
+      <div class="laps-section" id="lapsSection">
+        <div class="laps-header">
+          <span>LAP TIMES</span>
+          <span id="lapCount">0 laps</span>
+        </div>
+        <div class="laps-list" id="lapsList">
+          <div class="no-laps">No laps recorded yet</div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
